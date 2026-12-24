@@ -13,6 +13,7 @@ require_once __DIR__ . '/../Models/Product.php';
 require_once __DIR__ . '/../Models/Order.php';
 require_once __DIR__ . '/../Http/Controllers/HomeController.php';
 require_once __DIR__ . '/../Http/Controllers/AuthController.php';
+require_once __DIR__ . '/../Http/Controllers/ProfileController.php';
 require_once __DIR__ . '/../Http/Controllers/OrderController.php';
 require_once __DIR__ . '/../Http/Controllers/ProductsController.php';
 require_once __DIR__ . '/../Http/Controllers/Admin/AuthController.php';
@@ -39,6 +40,7 @@ class App
         $router->get('/register', [new AuthController(), 'register']);
         $router->post('/register', [new AuthController(), 'register']);
         $router->post('/logout', [new AuthController(), 'logout']);
+        $router->get('/profile', [new ProfileController(), 'index']);
         $router->get('/orders', [new CustomerOrderController(), 'index']);
         $router->post('/orders', [new CustomerOrderController(), 'create']);
 

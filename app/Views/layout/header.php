@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'GameIDShop') ?></title>
-    <link rel="stylesheet" href="/css/app.css?v=2026122402">
+    <link rel="stylesheet" href="/css/app.css?v=2026122412">
 </head>
 <body class="<?= $currentUser !== null && in_array($currentUser['role'], ['admin', 'super_admin'], true) ? 'admin-body' : '' ?>">
 <?php if ($currentUser !== null && in_array($currentUser['role'], ['admin', 'super_admin'], true)): ?>
@@ -46,11 +46,17 @@
     <header class="site-header">
         <a class="brand" href="/">GAMEIDSHOP</a>
         <nav>
+            <?php if (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) !== '/'): ?>
+                <a class="home-nav-button" href="/">← หน้าหลัก</a>
+            <?php endif; ?>
             <a href="/products">สินค้า</a>
             <?php if ($currentUser === null): ?>
                 <a href="/login">เข้าสู่ระบบ</a>
                 <a href="/register">สมัครสมาชิก</a>
             <?php else: ?>
+                <?php if ($currentUser['role'] === 'customer'): ?>
+                    <a href="/profile">โปรไฟล์</a>
+                <?php endif; ?>
                 <a href="/orders">คำสั่งซื้อของฉัน</a>
                 <form method="post" action="/logout" class="inline-form">
                     <input type="hidden" name="csrf_token" value="<?= e(Security::csrfToken()) ?>">

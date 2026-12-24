@@ -29,6 +29,6 @@ Customers register with a username and password, place orders for available acco
 ## Routes
 
 - Storefront: `/` and `/products`
-- Customer access: `/register`, `/login`, `/orders`
+- Customer access: `/register`, `/login`, `/profile`, `/orders`
 - Admin access: `/admin/login`
 - Admin management: `/admin`, `/admin/categories`, `/admin/products`, `/admin/orders`, `/admin/payments`, `/admin/users`

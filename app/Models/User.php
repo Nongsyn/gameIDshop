@@ -15,6 +15,17 @@ class User extends Model
         return $user ?: null;
     }
 
+    public function findProfileById(int $id): ?array
+    {
+        $statement = $this->db->prepare(
+            'SELECT id, username, role, created_at FROM users WHERE id = :id'
+        );
+        $statement->execute(['id' => $id]);
+        $user = $statement->fetch();
+
+        return $user ?: null;
+    }
+
     public function create(string $username, string $password): int
     {
         $statement = $this->db->prepare(
