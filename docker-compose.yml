@@ -4,12 +4,24 @@ services:
       context: .
       dockerfile: docker/php/Dockerfile
     container_name: gameidshop_php
+
+    env_file:
+      - .env
+
     ports:
       - "8080:80"
     volumes:
       - ./:/var/www/html
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: gameidshop
+      DB_USER: gameuser
+      DB_PASSWORD: gamepass123
+      APP_KEY: ${APP_KEY:-}
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - gameidshop_network
 
@@ -22,10 +34,15 @@ services:
       MYSQL_DATABASE: gameidshop
       MYSQL_USER: gameuser
       MYSQL_PASSWORD: gamepass123
-    ports:
-      - "3307:3306"
+
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     networks:
       - gameidshop_network
 

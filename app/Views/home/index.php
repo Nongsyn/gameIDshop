@@ -1,92 +1,75 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($title) ?></title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #101014;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 30px 20px;
-        }
-
-        header {
-            padding: 20px;
-            background: #171725;
-            border-bottom: 1px solid #292943;
-        }
-
-        .logo {
-            color: #a78bfa;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .hero {
-            margin-top: 60px;
-            padding: 60px 25px;
-            text-align: center;
-            background: #1b1930;
-            border: 1px solid #39305f;
-            border-radius: 16px;
-        }
-
-        h1 {
-            color: #a78bfa;
-            font-size: 38px;
-        }
-
-        p {
-            color: #c4c4d4;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 13px 25px;
-            background: #8b5cf6;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <div class="container">
-            <div class="logo">GAMEIDSHOP</div>
+<?php require __DIR__ . '/../layout/header.php'; ?>
+<section class="store-hero">
+    <div class="store-hero-content">
+        <span class="store-eyebrow"><span></span> GAMEIDSHOP · GAME ACCOUNT STORE</span>
+        <h1>เริ่มต้นการผจญภัย<br><span>ในแบบของคุณ</span></h1>
+        <p><?= e($description) ?> เลือกชมสินค้าและสั่งซื้อได้ง่าย ๆ ในที่เดียว</p>
+        <div class="store-hero-actions">
+            <a href="/products" class="button">เลือกดูสินค้า <span aria-hidden="true">→</span></a>
+            <?php if ($currentUser === null): ?>
+                <a href="/register" class="store-secondary-button">สมัครสมาชิก</a>
+            <?php else: ?>
+                <a href="/orders" class="store-secondary-button">ดูคำสั่งซื้อของฉัน</a>
+            <?php endif; ?>
         </div>
-    </header>
-
-    <main class="container">
-        <section class="hero">
-            <h1>WELCOME TO GAMEIDSHOP</h1>
-
-            <p>
-                <?= htmlspecialchars($description) ?>
-            </p>
-
-            <a href="/products" class="btn">
-                ดูสินค้าเกม
-            </a>
-        </section>
-    </main>
-
-</body>
-</html>
+        <div class="store-hero-count">
+            <span class="store-count-icon">▣</span>
+            <span><strong><?= e(count($products)) ?></strong><small>บัญชีพร้อมขาย</small></span>
+        </div>
+    </div>
+    <div class="store-hero-art" aria-hidden="true">
+        <div class="store-art-glow"></div>
+        <div class="store-art-ring store-art-ring-one"></div>
+        <div class="store-art-ring store-art-ring-two"></div>
+        <div class="store-art-card">
+            <span class="store-art-card-mark">G</span>
+            <span class="store-art-card-label">YOUR NEXT GAME</span>
+            <strong>STARTS HERE</strong>
+            <span class="store-art-card-line"></span>
+            <small>GAMEIDSHOP</small>
+        </div>
+        <span class="store-art-spark store-art-spark-one">✦</span>
+        <span class="store-art-spark store-art-spark-two">✧</span>
+    </div>
+</section>
+<section class="store-products-section">
+    <div class="store-section-heading">
+        <div>
+            <span class="store-eyebrow">THE COLLECTION</span>
+            <h2>สินค้าพร้อมขาย</h2>
+            <p>เลือกบัญชีเกมที่ใช่สำหรับคุณ</p>
+        </div>
+        <a class="store-view-all" href="/products">ดูสินค้าทั้งหมด <span aria-hidden="true">→</span></a>
+    </div>
+<?php if ($products === []): ?>
+    <div class="store-empty-state">
+        <span class="store-empty-icon">▣</span>
+        <h3>ยังไม่มีสินค้าพร้อมขาย</h3>
+        <p>ขณะนี้ยังไม่มีบัญชีเกมในรายการ ลองกลับมาเลือกชมอีกครั้งภายหลัง</p>
+        <a href="/products" class="store-secondary-button">ไปหน้าสินค้า</a>
+    </div>
+<?php else: ?>
+    <div class="grid">
+        <?php foreach ($products as $product): ?>
+            <article class="product-card store-product-card">
+                <p class="store-product-category"><?= e($product['category'] ?? 'ไม่ระบุหมวดหมู่') ?></p>
+                <h3><?= e($product['title']) ?></h3>
+                <p class="store-product-description"><?= nl2br(e($product['description'])) ?></p>
+                <div class="store-product-footer">
+                    <p class="price">฿<?= e(money($product['price'])) ?></p>
+                <?php if ($currentUser !== null && $currentUser['role'] === 'customer'): ?>
+                    <form method="post" action="/orders">
+                        <input type="hidden" name="csrf_token" value="<?= e(Security::csrfToken()) ?>">
+                        <input type="hidden" name="product_id" value="<?= e($product['id']) ?>">
+                        <button type="submit">สั่งซื้อ</button>
+                    </form>
+                <?php elseif ($currentUser === null): ?>
+                    <a class="button" href="/login">เข้าสู่ระบบเพื่อสั่งซื้อ</a>
+                <?php endif; ?>
+                </div>
+            </article>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+</section>
+<?php require __DIR__ . '/../layout/footer.php'; ?>

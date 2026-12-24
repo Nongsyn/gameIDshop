@@ -34,7 +34,9 @@ class Database
             } catch (PDOException $e) {
                 error_log($e->getMessage());
                 throw new RuntimeException(
-                    'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบการตั้งค่า'
+                    'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบการตั้งค่า',
+                    0,
+                    $e
                 );
             }
         }

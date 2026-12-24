@@ -11,8 +11,16 @@ class Controller
             exit('View not found: ' . htmlspecialchars($view));
         }
 
+        $data['currentUser'] = Security::user();
+        $data['flash'] = Security::takeFlash();
         extract($data, EXTR_SKIP);
 
         require $viewPath;
+    }
+
+    protected function redirect(string $path): void
+    {
+        header('Location: ' . $path);
+        exit;
     }
 }

@@ -6,7 +6,8 @@ class HomeController extends Controller
     {
         $data = [
             'title' => 'GameIDShop',
-            'description' => 'ร้านค้าไอดีเกมออนไลน์'
+            'description' => 'ร้านค้าไอดีเกมออนไลน์',
+            'products' => (new Product())->available(),
         ];
 
         $this->view('home/index', $data);

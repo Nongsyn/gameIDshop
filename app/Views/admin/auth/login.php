@@ -2,146 +2,44 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | GameIDShop</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #101014;
-            color: white;
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        .login-box {
-            width: 100%;
-            max-width: 420px;
-            padding: 40px;
-            background: #1b1b27;
-            border: 1px solid #343047;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .logo {
-            text-align: center;
-            color: #a78bfa;
-            font-size: 27px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #999;
-            margin-bottom: 30px;
-            font-size: 14px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #ddd;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            margin-bottom: 20px;
-            border: 1px solid #39354d;
-            border-radius: 8px;
-            background: #11111a;
-            color: white;
-            font-size: 15px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #8b5cf6;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 8px;
-            background: #8b5cf6;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #7c3aed;
-        }
-
-        .footer {
-            text-align: center;
-            color: #777;
-            font-size: 12px;
-            margin-top: 25px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($title ?? 'เข้าสู่ระบบผู้ดูแล') ?> | GameIDShop</title>
+    <link rel="stylesheet" href="/css/app.css?v=2026122402">
 </head>
-
-<body>
-
-    <div class="login-box">
-
-        <div class="logo">GAMEIDSHOP</div>
-
-        <h2>Admin Login</h2>
-
-        <p class="subtitle">
-            เข้าสู่ระบบจัดการร้านค้า
-        </p>
-
-        <form action="/admin/login" method="POST">
-
-            <label for="username">ชื่อผู้ใช้</label>
-            <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="กรอกชื่อผู้ใช้"
-                required
-            >
-
-            <label for="password">รหัสผ่าน</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="กรอกรหัสผ่าน"
-                required
-            >
-
-            <button type="submit">
-                เข้าสู่ระบบ
-            </button>
-
-        </form>
-
-        <div class="footer">
-            GAMEIDSHOP ADMIN PANEL
+<body class="admin-login-page">
+<main class="admin-login-shell">
+    <section class="admin-login-intro">
+        <a class="admin-login-brand" href="/">
+            <span class="admin-login-mark">G</span>
+            <span>GAMEIDSHOP</span>
+        </a>
+        <div class="admin-login-message">
+            <span class="admin-login-kicker">ADMIN CONTROL CENTER</span>
+            <h1>จัดการร้านของคุณ<br>ได้ในที่เดียว</h1>
+            <p>ดูแลสินค้า คำสั่งซื้อ และลูกค้าของร้าน GameIDShop ผ่านระบบหลังบ้าน</p>
         </div>
-
-    </div>
-
+        <span class="admin-login-footnote">พื้นที่สำหรับผู้ดูแลระบบเท่านั้น</span>
+    </section>
+    <section class="admin-login-form-side">
+        <div class="admin-login-card">
+            <span class="admin-login-card-icon">⌑</span>
+            <span class="admin-login-kicker">ยินดีต้อนรับกลับ</span>
+            <h2>เข้าสู่ระบบผู้ดูแล</h2>
+            <p class="admin-login-subtitle">กรอกข้อมูลบัญชีผู้ดูแลเพื่อดำเนินการต่อ</p>
+            <?php if (isset($error)): ?>
+                <p class="error admin-login-error" role="alert"><?= e($error) ?></p>
+            <?php endif; ?>
+            <form method="post" action="/admin/login" class="admin-login-form">
+                <input type="hidden" name="csrf_token" value="<?= e(Security::csrfToken()) ?>">
+                <label for="username">ชื่อผู้ใช้</label>
+                <input id="username" name="username" autocomplete="username" placeholder="กรอกชื่อผู้ใช้" required autofocus>
+                <label for="password">รหัสผ่าน</label>
+                <input id="password" type="password" name="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+                <button type="submit">เข้าสู่ระบบ <span aria-hidden="true">→</span></button>
+            </form>
+            <a class="admin-login-back" href="/">← กลับไปยังหน้าร้าน</a>
+        </div>
+    </section>
+</main>
 </body>
 </html>
